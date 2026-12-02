@@ -5,7 +5,10 @@ const CAL_YEAR = new Date().getFullYear() === 2026 ? 2026 : new Date().getFullYe
 const now = new Date();
 const targetYear = (now.getMonth() === 11) ? now.getFullYear() : now.getFullYear();
 
+const UNLOCK_ALL = true; // modo prueba: todas las puertas abiertas. Poner en false para el bloqueo real por fecha.
+
 function isUnlocked(day) {
+  if (UNLOCK_ALL) return true;
   const today = new Date();
   // Puerta abre si hoy es diciembre y el día ya llegó (o pasó), mismo año
   if (today.getMonth() !== 11) {
