@@ -40,11 +40,14 @@ function buildCalendar() {
     const unlocked = isUnlocked(door.day);
     const wasOpened = opened.includes(door.day);
     const cell = document.createElement("button");
-    cell.className = "door" + (unlocked ? " unlocked" : " locked") + (wasOpened ? " opened" : "");
+    cell.className = "door-frame" + (unlocked ? " unlocked" : " locked") + (wasOpened ? " opened" : "");
     cell.setAttribute("aria-label", `Puerta ${door.day}` + (unlocked ? "" : " (bloqueada)"));
     cell.innerHTML = `
-      <span class="door-number">${door.day}</span>
-      <span class="door-icon">${unlocked ? "🎁" : "🔒"}</span>
+      <span class="door-interior">🎁</span>
+      <span class="door-panel">
+        <span class="door-number">${door.day}</span>
+        <span class="door-icon">${unlocked ? "✦" : "🔒"}</span>
+      </span>
     `;
     cell.addEventListener("click", () => handleDoorClick(door, unlocked, cell));
     calendarEl.appendChild(cell);
@@ -57,9 +60,13 @@ function handleDoorClick(door, unlocked, cell) {
     setTimeout(() => cell.classList.remove("shake"), 450);
     return;
   }
+  if (cell.classList.contains("opened")) {
+    openModal(door);
+    return;
+  }
   markOpened(door.day);
   cell.classList.add("opened");
-  openModal(door);
+  setTimeout(() => openModal(door), 520);
 }
 
 function renderContent(door) {

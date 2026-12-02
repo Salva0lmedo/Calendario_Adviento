@@ -4,12 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calendario de Adviento 🎄</title>
+<meta name="description" content="Calendario de adviento interactivo. Una puerta 3D por día, abierta con sorpresa navideña.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <div class="snow" aria-hidden="true"></div>
+<div class="glow-orb orb-1" aria-hidden="true"></div>
+<div class="glow-orb orb-2" aria-hidden="true"></div>
 
 <div id="gate" class="gate-overlay">
   <div class="gate-box">
@@ -19,7 +25,7 @@
     <form id="gateForm">
       <input id="gateName" type="text" placeholder="Tu nombre" autocomplete="off" required>
       <input id="gateCode" type="text" placeholder="Palabra clave (toca el timbre)" autocomplete="off" required>
-      <button type="submit">🔔 Tocar timbre</button>
+      <button type="submit"><span>🔔</span> Tocar timbre</button>
     </form>
     <p id="gateError" class="gate-error hidden">Esa no es la palabra clave. Probá de nuevo.</p>
   </div>
@@ -27,14 +33,15 @@
 
 <div id="appContent" class="hidden">
   <header>
-    <h1>🎄 Calendario de Adviento 🎄</h1>
-    <p id="subtitle">Abrí una puerta por día. Diciembre trae sorpresa nueva cada vez.</p>
+    <p class="eyebrow">✦ Diciembre ✦</p>
+    <h1>Calendario de Adviento</h1>
+    <p id="subtitle">Abrí una puerta por día. Cada una esconde una sorpresa distinta.</p>
   </header>
 
   <main id="calendar" class="calendar"></main>
 
   <footer>
-    <p>Hecho a mano, puerta a puerta.</p>
+    <p>Hecho a mano, puerta a puerta. 🎄</p>
   </footer>
 </div>
 
