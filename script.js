@@ -5,7 +5,7 @@ const CAL_YEAR = new Date().getFullYear() === 2026 ? 2026 : new Date().getFullYe
 const now = new Date();
 const targetYear = (now.getMonth() === 11) ? now.getFullYear() : now.getFullYear();
 
-const UNLOCK_ALL = true; // modo prueba: todas las puertas abiertas. Poner en false para el bloqueo real por fecha.
+const UNLOCK_ALL = false; // modo prueba: todas las puertas abiertas. Poner en true para probar todo de una.
 
 function isUnlocked(day) {
   if (UNLOCK_ALL) return true;
@@ -106,6 +106,13 @@ function renderContent(door) {
         </details>`;
     case "confetti":
       return `<p class="big-emoji confetti-burst">🎉</p><p class="content-text">${door.data}</p>`;
+    case "wish":
+      return `
+        <p class="big-emoji">👑</p>
+        <p class="content-text">Pedí algo para Reyes:</p>
+        <textarea class="wish-input" placeholder="Quiero..."></textarea>
+        <button type="button" class="wish-send-btn">Enviar deseo 👑</button>
+        <p class="wish-sent hidden">¡Enviado! Se abrió tu correo, solo falta mandarlo. 📬</p>`;
     default:
       return `<p class="content-text">${door.data}</p>`;
   }
@@ -118,6 +125,23 @@ function openModal(door) {
   `;
   modal.classList.remove("hidden");
   if (door.type === "confetti") launchConfetti();
+  if (door.type === "wish") {
+    const sendBtn = modalContent.querySelector(".wish-send-btn");
+    const textarea = modalContent.querySelector(".wish-input");
+    const sentMsg = modalContent.querySelector(".wish-sent");
+    sendBtn.addEventListener("click", () => {
+      const wish = textarea.value.trim();
+      if (!wish) {
+        textarea.focus();
+        return;
+      }
+      const from = currentUser || "alguien";
+      const subject = `Petición de Reyes de ${from}`;
+      const body = `${wish}\n\n— ${from}\n${location.href}`;
+      window.location.href = `mailto:salvagarciaolmedo@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      sentMsg.classList.remove("hidden");
+    });
+  }
 }
 
 function closeModal() {
