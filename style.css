@@ -364,36 +364,36 @@ footer {
 .gate-stage {
   position: relative;
   width: 100%;
-  max-width: 300px;
-  min-height: 380px;
+  max-width: 320px;
+  height: 400px;
   -webkit-perspective: 1400px;
   perspective: 1400px;
 }
 
 .gate-box {
-  position: relative;
+  position: absolute;
+  inset: 0;
   text-align: center;
   background: linear-gradient(160deg, var(--panel-light), #0c2818);
   border: 1px solid rgba(232, 199, 119, 0.4);
   border-radius: 18px;
-  padding: 2.8rem 2.2rem;
-  width: 100%;
+  padding: 2.4rem 1.8rem;
   box-shadow: 0 25px 70px rgba(0,0,0,0.55);
   opacity: 0;
   transform: scale(0.96);
-  transition: opacity 0.5s ease 0.15s, transform 0.5s ease 0.15s;
+  transition: opacity 0.5s ease 0.2s, transform 0.5s ease 0.2s;
   pointer-events: none;
+  z-index: 1;
 }
 
-.gate-stage.ajar .gate-box,
-.gate-stage.full-open .gate-box {
+.gate-stage.open .gate-box {
   opacity: 1;
   transform: scale(1);
   pointer-events: auto;
 }
 
-/* Puerta grande de entrada */
-.big-door {
+/* Puerta doble de entrada */
+.door-duo {
   position: absolute;
   inset: 0;
   background: transparent;
@@ -405,68 +405,75 @@ footer {
   z-index: 2;
 }
 
-.big-door-panel {
+.door-leaf {
   position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  border-radius: 50% 50% 8px 8px / 32% 32% 4px 4px;
-  border: 10px solid #9c2b2b;
+  top: 0;
+  width: 50%;
+  height: 100%;
   background: linear-gradient(160deg, #2f7a4f 0%, #1f5436 55%, #143826 100%);
+  border: 8px solid #9c2b2b;
   box-shadow:
-    0 25px 70px rgba(0,0,0,0.55),
+    0 25px 70px rgba(0,0,0,0.5),
     inset 0 0 0 3px rgba(20, 56, 38, 0.6),
     inset 0 10px 30px rgba(255,255,255,0.08);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
-  transform-origin: left center;
-  transition: transform 0.7s cubic-bezier(0.33, 1, 0.68, 1), box-shadow 0.3s ease;
-  overflow: hidden;
+  transition: transform 0.75s cubic-bezier(0.33, 1, 0.68, 1), box-shadow 0.3s ease;
 }
 
-.big-door-panel::before {
+.leaf-left {
+  left: 0;
+  border-right-width: 4px;
+  border-radius: 140px 0 0 0 / 70px 0 0 0;
+  transform-origin: left center;
+}
+.leaf-right {
+  right: 0;
+  border-left-width: 4px;
+  border-radius: 0 140px 0 0 / 0 70px 0 0;
+  transform-origin: right center;
+}
+
+.leaf-left::before,
+.leaf-right::before {
   content: "";
   position: absolute;
-  inset: 16px;
+  inset: 14px;
   border: 2px solid rgba(232, 199, 119, 0.35);
-  border-radius: 50% 50% 6px 6px / 30% 30% 4px 4px;
   pointer-events: none;
 }
-.big-door-panel::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  width: 3px;
-  height: 58%;
-  background: rgba(232, 199, 119, 0.3);
-  transform: translateX(-50%);
-}
+.leaf-left::before { border-radius: 110px 0 0 0 / 56px 0 0 0; }
+.leaf-right::before { border-radius: 0 110px 0 0 / 0 56px 0 0; }
 
-.big-door-glow {
+.door-handle {
   position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.14), transparent 65%);
+  top: 54%;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(232, 199, 119, 0.7);
+}
+.leaf-left .door-handle { right: 18px; }
+.leaf-right .door-handle { left: 18px; }
+
+.door-decor {
+  position: absolute;
+  top: 36%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  z-index: 3;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
 }
 
 .big-door-wreath {
   font-size: 2.2rem;
-  margin-top: -1.2rem;
   filter: drop-shadow(0 0 12px rgba(232, 199, 119, 0.5));
-}
-
-.big-door-handle {
-  position: absolute;
-  right: 26px;
-  top: 52%;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 10px rgba(232, 199, 119, 0.7);
 }
 
 .big-door-hint {
@@ -478,7 +485,7 @@ footer {
   text-shadow: 0 2px 6px rgba(0,0,0,0.4);
 }
 
-.big-door:hover .big-door-panel {
+.door-duo:hover .door-leaf {
   box-shadow:
     0 30px 80px rgba(0,0,0,0.6),
     inset 0 0 0 3px rgba(20, 56, 38, 0.6),
@@ -486,16 +493,16 @@ footer {
     0 0 0 2px rgba(232, 199, 119, 0.35);
 }
 
-.gate-stage.ajar .big-door-panel {
-  transform: rotateY(-38deg);
+.gate-stage.open .leaf-left {
+  transform: rotateY(-112deg);
 }
-
-.gate-stage.full-open .big-door-panel {
-  transform: rotateY(-118deg);
+.gate-stage.open .leaf-right {
+  transform: rotateY(112deg);
 }
-
-.gate-stage.ajar .big-door,
-.gate-stage.full-open .big-door {
+.gate-stage.open .door-decor {
+  opacity: 0;
+}
+.gate-stage.open .door-duo {
   cursor: default;
   pointer-events: none;
 }

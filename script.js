@@ -166,22 +166,13 @@ const appContent = document.getElementById("appContent");
 const subtitleEl = document.getElementById("subtitle");
 const logoutBtn = document.getElementById("logoutBtn");
 
-function enterApp(name, skipDoorAnim) {
+function enterApp(name) {
   currentUser = name;
   localStorage.setItem(GATE_NAME_KEY, name);
-  const show = () => {
-    gate.classList.add("hidden");
-    appContent.classList.remove("hidden");
-    subtitleEl.textContent = `¡Entraste, ${name}! Abrí una puerta por día. Diciembre trae sorpresa nueva cada vez.`;
-    buildCalendar();
-  };
-  if (skipDoorAnim) {
-    show();
-  } else {
-    gateStage.classList.remove("ajar");
-    gateStage.classList.add("full-open");
-    setTimeout(show, 700);
-  }
+  gate.classList.add("hidden");
+  appContent.classList.remove("hidden");
+  subtitleEl.textContent = `¡Entraste, ${name}! Abrí una puerta por día. Diciembre trae sorpresa nueva cada vez.`;
+  buildCalendar();
 }
 
 function logout() {
@@ -189,15 +180,15 @@ function logout() {
   localStorage.removeItem(GATE_NAME_KEY);
   appContent.classList.add("hidden");
   gate.classList.remove("hidden");
-  gateStage.classList.remove("ajar", "full-open");
+  gateStage.classList.remove("open");
   gateHeading.classList.remove("fade-out");
   gateForm.reset();
   gateError.classList.add("hidden");
 }
 
 bigDoor.addEventListener("click", () => {
-  if (gateStage.classList.contains("ajar") || gateStage.classList.contains("full-open")) return;
-  gateStage.classList.add("ajar");
+  if (gateStage.classList.contains("open")) return;
+  gateStage.classList.add("open");
   gateHeading.classList.add("fade-out");
   setTimeout(() => gateName.focus(), 500);
 });
@@ -208,7 +199,7 @@ gateForm.addEventListener("submit", e => {
   const code = gateCode.value.trim().toLowerCase();
   if (code === GATE_CODE) {
     gateError.classList.add("hidden");
-    enterApp(name || "vos", false);
+    enterApp(name || "vos");
   } else {
     gateError.classList.remove("hidden");
     gateCode.value = "";
@@ -220,7 +211,7 @@ logoutBtn.addEventListener("click", logout);
 
 const savedName = localStorage.getItem(GATE_NAME_KEY);
 if (savedName) {
-  enterApp(savedName, true);
+  enterApp(savedName);
 }
 
 createSnow();
