@@ -471,20 +471,9 @@ footer {
   transition: opacity 0.35s ease;
 }
 
-.wreath-badge {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(10, 30, 20, 0.85), rgba(10, 30, 20, 0.55) 70%, transparent 100%);
-  box-shadow: 0 0 0 2px rgba(232, 199, 119, 0.4);
-}
-
 .big-door-wreath {
-  font-size: 2rem;
-  filter: drop-shadow(0 0 10px rgba(232, 199, 119, 0.5));
+  font-size: 2.3rem;
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5)) drop-shadow(0 0 10px rgba(232, 199, 119, 0.4));
 }
 
 .big-door-hint {
