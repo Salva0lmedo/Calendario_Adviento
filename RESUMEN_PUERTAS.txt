@@ -1,0 +1,37 @@
+RESUMEN CALENDARIO DE ADVIENTO — qué hay en cada puerta
+(actualizar a mano cada vez que se pida algo nuevo)
+
+Puerta 1  - Frase de bienvenida al juego
+Puerta 2  - Adivinanza con input: "¿cómo se le dice a los churros en Francia?" (resp: chichis)
+Puerta 3  - Foto (calle, Sevilla) + frase romántica
+Puerta 4  - Acertijo (la nieve)
+Puerta 5  - Confeti sorpresa
+Puerta 6  - Foto (árbol de Navidad de noche) + frase romántica
+Puerta 7  - Pedí un deseo para Reyes (envía mail a salvagarciaolmedo@gmail.com)
+Puerta 8  - Canción del día: All I Want for Christmas Is You (Mariah Carey)
+Puerta 9  - Foto (Feria, vestido flamenca) + frase romántica
+Puerta 10 - Confeti (lluvia de estrellas)
+Puerta 11 - Foto (selfie espejo, caras graciosas) + frase romántica
+Puerta 12 - Trivia (tarjetas navideñas, siglo XIX)
+Puerta 13 - Canción del día: "nuestra canción"
+Puerta 14 - Pedí un deseo para Reyes (envía mail)
+Puerta 15 - Foto (abrazo frente a cartel blanco) + frase romántica
+Puerta 16 - Frase (faltan 8 días)
+Puerta 17 - Foto (selfie blanco y negro, de noche) + frase romántica
+Puerta 18 - Emojis navideños
+Puerta 19 - Foto (cena/Feria, brindis) + frase romántica
+Puerta 20 - Carta "te quiero" (texto largo, día especial)
+Puerta 21 - Foto (selfie auto, vestidos elegantes) + frase romántica
+Puerta 22 - Trivia (país que más árboles produce)
+Puerta 23 - Foto (playa, atardecer) + frase romántica
+Puerta 24 - Confeti Nochebuena, mensaje final
+
+Pendiente / ideas sin usar todavía:
+- Video corto
+- Carta larga tipo carta de amor
+- Checklist "cosas para hacer en diciembre"
+- Cupón canjeable (cena, peli, etc)
+- Cuenta regresiva a fecha puntual
+- Polaroid con marco
+- Pregunta mutua (manda mail a vos)
+- Dato curioso del día exacto
