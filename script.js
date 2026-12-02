@@ -84,6 +84,10 @@ function renderContent(door) {
       return `<p class="big-emoji">💬</p><p class="content-text">${door.data}</p>`;
     case "emoji":
       return `<p class="emoji-row">${door.data}</p>`;
+    case "photo":
+      return `
+        <img class="content-photo" src="${door.data.src}" alt="${door.data.caption || 'Foto día ' + door.day}">
+        ${door.data.caption ? `<p class="content-text">${door.data.caption}</p>` : ""}`;
     case "trivia":
       return `
         <p class="big-emoji">❓</p>

@@ -291,6 +291,15 @@ footer {
   letter-spacing: 0.3rem;
 }
 
+.content-photo {
+  max-width: 100%;
+  max-height: 55vh;
+  border-radius: 12px;
+  border: 1px solid rgba(232, 199, 119, 0.4);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  margin-bottom: 0.8rem;
+}
+
 .content-text {
   font-size: 1.05rem;
   line-height: 1.6;
