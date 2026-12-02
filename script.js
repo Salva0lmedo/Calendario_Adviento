@@ -113,6 +113,10 @@ function renderContent(door) {
         </details>`;
     case "confetti":
       return `<p class="big-emoji confetti-burst">🎉</p><p class="content-text">${door.data}</p>`;
+    case "letter":
+      return `
+        <p class="big-emoji">❤️</p>
+        <div class="letter-text">${door.data.split("\n\n").map(p => `<p>${p}</p>`).join("")}</div>`;
     case "guess":
       return `
         <p class="big-emoji">🥖</p>

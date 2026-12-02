@@ -19,7 +19,7 @@ const DOORS = [
   { day: 17, type: "photo", data: { src: "img/dia-17.jpg", caption: "En blanco y negro o a todo color, siempre quiero verte así de cerca. 🌙" } },
   { day: 18, type: "emoji", data: "🕯️🎶🏡👨‍👩‍👧‍👦" },
   { day: 19, type: "photo", data: { src: "img/dia-19.jpg", caption: "Brindo por nosotros, las veces que haga falta. 🥂" } },
-  { day: 20, type: "confetti", data: "¡Última semana! Fuegos artificiales de prueba 🎆" },
+  { day: 20, type: "letter", data: "Hoy no hay trivia, ni acertijo, ni nada para adivinar.\n\nSolo esto: te quiero.\n\nTe quiero en los días comunes y en los especiales, en cada foto de este calendario y en todas las que todavía nos faltan sacar. Te quiero en lo tranquilo y en lo intenso, en lo que ya sabés y en lo que capaz nunca te dije con estas palabras exactas.\n\nAsí que hoy, puerta número 20, es simple: te quiero. Con todo." },
   { day: 21, type: "photo", data: { src: "img/dia-21.jpg", caption: "Me encanta ir bien vestidos... pero más me encanta ir con vos. 🖤" } },
   { day: 22, type: "trivia", data: { q: "¿Cuál es el país que más árboles de Navidad produce al año?", a: "Estados Unidos 🇺🇸" } },
   { day: 23, type: "photo", data: { src: "img/dia-23.jpg", caption: "Contigo hasta el atardecer se queda corto. 🌅" } },

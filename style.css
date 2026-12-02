@@ -291,6 +291,20 @@ footer {
   letter-spacing: 0.3rem;
 }
 
+.letter-text {
+  text-align: left;
+  margin-top: 0.4rem;
+}
+.letter-text p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.1rem;
+  line-height: 1.75;
+  color: var(--white);
+  margin: 0 0 0.9rem;
+}
+.letter-text p:last-child { margin-bottom: 0; }
+
 .guess-input {
   width: 100%;
   margin-top: 0.6rem;
