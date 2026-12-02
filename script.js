@@ -15,16 +15,22 @@ function isUnlocked(day) {
   return today.getDate() >= day;
 }
 
-const OPENED_KEY = "adviento_opened";
+// Progreso guardado por usuario (cada nombre tiene su propio set de puertas abiertas)
+let currentUser = null;
+function openedKey() {
+  return "adviento_opened_" + (currentUser || "").trim().toLowerCase();
+}
 function getOpened() {
-  try { return JSON.parse(localStorage.getItem(OPENED_KEY)) || []; }
+  if (!currentUser) return [];
+  try { return JSON.parse(localStorage.getItem(openedKey())) || []; }
   catch { return []; }
 }
 function markOpened(day) {
+  if (!currentUser) return;
   const opened = getOpened();
   if (!opened.includes(day)) {
     opened.push(day);
-    localStorage.setItem(OPENED_KEY, JSON.stringify(opened));
+    localStorage.setItem(openedKey(), JSON.stringify(opened));
   }
 }
 
@@ -155,12 +161,25 @@ const gateCode = document.getElementById("gateCode");
 const gateError = document.getElementById("gateError");
 const appContent = document.getElementById("appContent");
 const subtitleEl = document.getElementById("subtitle");
+const logoutBtn = document.getElementById("logoutBtn");
 
 function enterApp(name) {
+  currentUser = name;
   localStorage.setItem(GATE_NAME_KEY, name);
   gate.classList.add("hidden");
   appContent.classList.remove("hidden");
   subtitleEl.textContent = `¡Entraste, ${name}! Abrí una puerta por día. Diciembre trae sorpresa nueva cada vez.`;
+  buildCalendar();
+}
+
+function logout() {
+  currentUser = null;
+  localStorage.removeItem(GATE_NAME_KEY);
+  appContent.classList.add("hidden");
+  gate.classList.remove("hidden");
+  gateForm.reset();
+  gateError.classList.add("hidden");
+  gateName.focus();
 }
 
 gateForm.addEventListener("submit", e => {
@@ -177,10 +196,11 @@ gateForm.addEventListener("submit", e => {
   }
 });
 
+logoutBtn.addEventListener("click", logout);
+
 const savedName = localStorage.getItem(GATE_NAME_KEY);
 if (savedName) {
   enterApp(savedName);
 }
 
-buildCalendar();
 createSnow();

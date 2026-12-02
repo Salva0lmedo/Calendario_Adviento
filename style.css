@@ -55,6 +55,26 @@ header {
   padding: 3.5rem 1rem 1.5rem;
 }
 
+.logout-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.05);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.logout-btn:hover {
+  background: rgba(214, 69, 80, 0.15);
+  color: var(--red);
+  border-color: rgba(214, 69, 80, 0.4);
+}
+
 .eyebrow {
   margin: 0 0 0.6rem;
   letter-spacing: 0.25em;
