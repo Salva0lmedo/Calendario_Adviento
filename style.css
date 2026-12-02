@@ -316,9 +316,14 @@ footer {
   inset: 0;
   z-index: 300;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: radial-gradient(circle at center, #122a47 0%, var(--bg-darker) 80%);
+  gap: 1.6rem;
+  background:
+    radial-gradient(rgba(244, 248, 251, 0.12) 1.5px, transparent 1.5px),
+    radial-gradient(circle at center, #0d3324 0%, #061b14 70%, var(--bg-darker) 100%);
+  background-size: 28px 28px, 100% 100%;
   padding: 1rem;
   transition: opacity 0.4s ease, visibility 0.4s ease;
 }
@@ -328,10 +333,36 @@ footer {
   pointer-events: none;
 }
 
+.gate-heading {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.gate-eyebrow {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 4vw, 1.8rem);
+  color: var(--gold-soft);
+  text-shadow: 0 0 24px rgba(232, 199, 119, 0.35);
+}
+.gate-tap-hint {
+  margin: 0.4rem 0 0;
+  color: #bcd8c8;
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+}
+.gate-heading.fade-out {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
 .gate-stage {
   position: relative;
   width: 100%;
-  max-width: 380px;
+  max-width: 300px;
+  min-height: 380px;
   -webkit-perspective: 1400px;
   perspective: 1400px;
 }
@@ -378,63 +409,78 @@ footer {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
-  border-radius: 18px;
-  border: 3px solid rgba(232, 199, 119, 0.5);
-  background:
-    linear-gradient(145deg, #1a3a60, #0c2038);
-  box-shadow: 0 25px 70px rgba(0,0,0,0.55), inset 0 0 0 6px rgba(5,12,24,0.4);
+  gap: 0.5rem;
+  border-radius: 50% 50% 8px 8px / 32% 32% 4px 4px;
+  border: 10px solid #9c2b2b;
+  background: linear-gradient(160deg, #2f7a4f 0%, #1f5436 55%, #143826 100%);
+  box-shadow:
+    0 25px 70px rgba(0,0,0,0.55),
+    inset 0 0 0 3px rgba(20, 56, 38, 0.6),
+    inset 0 10px 30px rgba(255,255,255,0.08);
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
   transform-origin: left center;
   transition: transform 0.7s cubic-bezier(0.33, 1, 0.68, 1), box-shadow 0.3s ease;
+  overflow: hidden;
 }
 
-.big-door-panel::before,
-.big-door-panel::after {
+.big-door-panel::before {
   content: "";
   position: absolute;
-  inset: 14px;
-  border: 2px solid rgba(232, 199, 119, 0.25);
-  border-radius: 10px;
+  inset: 16px;
+  border: 2px solid rgba(232, 199, 119, 0.35);
+  border-radius: 50% 50% 6px 6px / 30% 30% 4px 4px;
   pointer-events: none;
 }
 .big-door-panel::after {
-  inset: 26px;
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 3px;
+  height: 58%;
+  background: rgba(232, 199, 119, 0.3);
+  transform: translateX(-50%);
 }
 
 .big-door-glow {
   position: absolute;
   inset: 0;
-  border-radius: 18px;
-  background: radial-gradient(circle at 50% 30%, rgba(232, 199, 119, 0.18), transparent 70%);
+  background: radial-gradient(circle at 50% 22%, rgba(255, 255, 255, 0.14), transparent 65%);
 }
 
 .big-door-wreath {
-  font-size: 2.6rem;
-  filter: drop-shadow(0 0 14px rgba(232, 199, 119, 0.45));
+  font-size: 2.2rem;
+  margin-top: -1.2rem;
+  filter: drop-shadow(0 0 12px rgba(232, 199, 119, 0.5));
 }
 
 .big-door-handle {
   position: absolute;
-  right: 20px;
-  top: 50%;
-  width: 14px;
-  height: 14px;
+  right: 26px;
+  top: 52%;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   background: var(--gold);
-  box-shadow: 0 0 10px rgba(232, 199, 119, 0.6);
+  box-shadow: 0 0 10px rgba(232, 199, 119, 0.7);
 }
 
 .big-door-hint {
   color: var(--gold-soft);
   font-family: var(--font-display);
-  font-size: 1.1rem;
-  letter-spacing: 0.05em;
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
+  text-shadow: 0 2px 6px rgba(0,0,0,0.4);
 }
 
 .big-door:hover .big-door-panel {
-  box-shadow: 0 30px 80px rgba(0,0,0,0.6), inset 0 0 0 6px rgba(5,12,24,0.4), 0 0 0 2px rgba(232, 199, 119, 0.3);
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.6),
+    inset 0 0 0 3px rgba(20, 56, 38, 0.6),
+    inset 0 10px 30px rgba(255,255,255,0.1),
+    0 0 0 2px rgba(232, 199, 119, 0.35);
 }
 
 .gate-stage.ajar .big-door-panel {

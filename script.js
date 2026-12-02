@@ -155,6 +155,7 @@ const GATE_CODE = "reyes"; // palabra clave, comparación case-insensitive
 const GATE_NAME_KEY = "adviento_nombre";
 
 const gate = document.getElementById("gate");
+const gateHeading = document.querySelector(".gate-heading");
 const gateStage = document.querySelector(".gate-stage");
 const bigDoor = document.getElementById("bigDoor");
 const gateForm = document.getElementById("gateForm");
@@ -189,6 +190,7 @@ function logout() {
   appContent.classList.add("hidden");
   gate.classList.remove("hidden");
   gateStage.classList.remove("ajar", "full-open");
+  gateHeading.classList.remove("fade-out");
   gateForm.reset();
   gateError.classList.add("hidden");
 }
@@ -196,6 +198,7 @@ function logout() {
 bigDoor.addEventListener("click", () => {
   if (gateStage.classList.contains("ajar") || gateStage.classList.contains("full-open")) return;
   gateStage.classList.add("ajar");
+  gateHeading.classList.add("fade-out");
   setTimeout(() => gateName.focus(), 500);
 });
 
