@@ -328,21 +328,126 @@ footer {
   pointer-events: none;
 }
 
+.gate-stage {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  -webkit-perspective: 1400px;
+  perspective: 1400px;
+}
+
 .gate-box {
+  position: relative;
   text-align: center;
   background: linear-gradient(160deg, var(--panel-light), #0c1826);
   border: 1px solid rgba(232, 199, 119, 0.4);
   border-radius: 18px;
   padding: 2.8rem 2.2rem;
-  max-width: 380px;
   width: 100%;
   box-shadow: 0 25px 70px rgba(0,0,0,0.55);
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.5s ease 0.15s, transform 0.5s ease 0.15s;
+  pointer-events: none;
 }
 
-.gate-door {
-  font-size: 3rem;
-  margin-bottom: 0.5rem;
-  filter: drop-shadow(0 0 14px rgba(232, 199, 119, 0.4));
+.gate-stage.ajar .gate-box,
+.gate-stage.full-open .gate-box {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Puerta grande de entrada */
+.big-door {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  -webkit-transform-style: preserve-3d;
+  transform-style: preserve-3d;
+  z-index: 2;
+}
+
+.big-door-panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border-radius: 18px;
+  border: 3px solid rgba(232, 199, 119, 0.5);
+  background:
+    linear-gradient(145deg, #1a3a60, #0c2038);
+  box-shadow: 0 25px 70px rgba(0,0,0,0.55), inset 0 0 0 6px rgba(5,12,24,0.4);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform-origin: left center;
+  transition: transform 0.7s cubic-bezier(0.33, 1, 0.68, 1), box-shadow 0.3s ease;
+}
+
+.big-door-panel::before,
+.big-door-panel::after {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border: 2px solid rgba(232, 199, 119, 0.25);
+  border-radius: 10px;
+  pointer-events: none;
+}
+.big-door-panel::after {
+  inset: 26px;
+}
+
+.big-door-glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  background: radial-gradient(circle at 50% 30%, rgba(232, 199, 119, 0.18), transparent 70%);
+}
+
+.big-door-wreath {
+  font-size: 2.6rem;
+  filter: drop-shadow(0 0 14px rgba(232, 199, 119, 0.45));
+}
+
+.big-door-handle {
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 10px rgba(232, 199, 119, 0.6);
+}
+
+.big-door-hint {
+  color: var(--gold-soft);
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+}
+
+.big-door:hover .big-door-panel {
+  box-shadow: 0 30px 80px rgba(0,0,0,0.6), inset 0 0 0 6px rgba(5,12,24,0.4), 0 0 0 2px rgba(232, 199, 119, 0.3);
+}
+
+.gate-stage.ajar .big-door-panel {
+  transform: rotateY(-38deg);
+}
+
+.gate-stage.full-open .big-door-panel {
+  transform: rotateY(-118deg);
+}
+
+.gate-stage.ajar .big-door,
+.gate-stage.full-open .big-door {
+  cursor: default;
 }
 
 .gate-box h2 {

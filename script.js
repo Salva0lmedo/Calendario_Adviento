@@ -155,6 +155,8 @@ const GATE_CODE = "reyes"; // palabra clave, comparación case-insensitive
 const GATE_NAME_KEY = "adviento_nombre";
 
 const gate = document.getElementById("gate");
+const gateStage = document.querySelector(".gate-stage");
+const bigDoor = document.getElementById("bigDoor");
 const gateForm = document.getElementById("gateForm");
 const gateName = document.getElementById("gateName");
 const gateCode = document.getElementById("gateCode");
@@ -163,13 +165,22 @@ const appContent = document.getElementById("appContent");
 const subtitleEl = document.getElementById("subtitle");
 const logoutBtn = document.getElementById("logoutBtn");
 
-function enterApp(name) {
+function enterApp(name, skipDoorAnim) {
   currentUser = name;
   localStorage.setItem(GATE_NAME_KEY, name);
-  gate.classList.add("hidden");
-  appContent.classList.remove("hidden");
-  subtitleEl.textContent = `¡Entraste, ${name}! Abrí una puerta por día. Diciembre trae sorpresa nueva cada vez.`;
-  buildCalendar();
+  const show = () => {
+    gate.classList.add("hidden");
+    appContent.classList.remove("hidden");
+    subtitleEl.textContent = `¡Entraste, ${name}! Abrí una puerta por día. Diciembre trae sorpresa nueva cada vez.`;
+    buildCalendar();
+  };
+  if (skipDoorAnim) {
+    show();
+  } else {
+    gateStage.classList.remove("ajar");
+    gateStage.classList.add("full-open");
+    setTimeout(show, 700);
+  }
 }
 
 function logout() {
@@ -177,10 +188,16 @@ function logout() {
   localStorage.removeItem(GATE_NAME_KEY);
   appContent.classList.add("hidden");
   gate.classList.remove("hidden");
+  gateStage.classList.remove("ajar", "full-open");
   gateForm.reset();
   gateError.classList.add("hidden");
-  gateName.focus();
 }
+
+bigDoor.addEventListener("click", () => {
+  if (gateStage.classList.contains("ajar") || gateStage.classList.contains("full-open")) return;
+  gateStage.classList.add("ajar");
+  setTimeout(() => gateName.focus(), 500);
+});
 
 gateForm.addEventListener("submit", e => {
   e.preventDefault();
@@ -188,7 +205,7 @@ gateForm.addEventListener("submit", e => {
   const code = gateCode.value.trim().toLowerCase();
   if (code === GATE_CODE) {
     gateError.classList.add("hidden");
-    enterApp(name || "vos");
+    enterApp(name || "vos", false);
   } else {
     gateError.classList.remove("hidden");
     gateCode.value = "";
@@ -200,7 +217,7 @@ logoutBtn.addEventListener("click", logout);
 
 const savedName = localStorage.getItem(GATE_NAME_KEY);
 if (savedName) {
-  enterApp(savedName);
+  enterApp(savedName, true);
 }
 
 createSnow();

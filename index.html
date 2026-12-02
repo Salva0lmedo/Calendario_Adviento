@@ -18,16 +18,28 @@
 <div class="glow-orb orb-2" aria-hidden="true"></div>
 
 <div id="gate" class="gate-overlay">
-  <div class="gate-box">
-    <div class="gate-door">🚪</div>
-    <h2>Llamá al timbre</h2>
-    <p class="gate-sub">Decí tu nombre y la palabra clave para entrar.</p>
-    <form id="gateForm">
-      <input id="gateName" type="text" placeholder="Tu nombre" autocomplete="off" required>
-      <input id="gateCode" type="text" placeholder="Palabra clave (toca el timbre)" autocomplete="off" required>
-      <button type="submit"><span>🔔</span> Tocar timbre</button>
-    </form>
-    <p id="gateError" class="gate-error hidden">Esa no es la palabra clave. Probá de nuevo.</p>
+  <div class="gate-stage">
+
+    <div class="gate-box" id="gateBox">
+      <h2>Llamá al timbre</h2>
+      <p class="gate-sub">Decí tu nombre y la palabra clave para entrar.</p>
+      <form id="gateForm">
+        <input id="gateName" type="text" placeholder="Tu nombre" autocomplete="off" required>
+        <input id="gateCode" type="text" placeholder="Palabra clave (toca el timbre)" autocomplete="off" required>
+        <button type="submit"><span>🔔</span> Tocar timbre</button>
+      </form>
+      <p id="gateError" class="gate-error hidden">Esa no es la palabra clave. Probá de nuevo.</p>
+    </div>
+
+    <button id="bigDoor" class="big-door" aria-label="Golpear la puerta">
+      <span class="big-door-panel">
+        <span class="big-door-glow"></span>
+        <span class="big-door-wreath">🎄</span>
+        <span class="big-door-handle"></span>
+        <span class="big-door-hint">Toc toc</span>
+      </span>
+    </button>
+
   </div>
 </div>
 
