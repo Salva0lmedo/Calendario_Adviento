@@ -11,16 +11,32 @@
 
 <div class="snow" aria-hidden="true"></div>
 
-<header>
-  <h1>🎄 Calendario de Adviento 🎄</h1>
-  <p id="subtitle">Abrí una puerta por día. Diciembre trae sorpresa nueva cada vez.</p>
-</header>
+<div id="gate" class="gate-overlay">
+  <div class="gate-box">
+    <div class="gate-door">🚪</div>
+    <h2>Llamá al timbre</h2>
+    <p class="gate-sub">Decí tu nombre y la palabra clave para entrar.</p>
+    <form id="gateForm">
+      <input id="gateName" type="text" placeholder="Tu nombre" autocomplete="off" required>
+      <input id="gateCode" type="text" placeholder="Palabra clave (toca el timbre)" autocomplete="off" required>
+      <button type="submit">🔔 Tocar timbre</button>
+    </form>
+    <p id="gateError" class="gate-error hidden">Esa no es la palabra clave. Probá de nuevo.</p>
+  </div>
+</div>
 
-<main id="calendar" class="calendar"></main>
+<div id="appContent" class="hidden">
+  <header>
+    <h1>🎄 Calendario de Adviento 🎄</h1>
+    <p id="subtitle">Abrí una puerta por día. Diciembre trae sorpresa nueva cada vez.</p>
+  </header>
 
-<footer>
-  <p>Hecho a mano, puerta a puerta.</p>
-</footer>
+  <main id="calendar" class="calendar"></main>
+
+  <footer>
+    <p>Hecho a mano, puerta a puerta.</p>
+  </footer>
+</div>
 
 <div id="modal" class="modal-overlay hidden">
   <div class="modal-box">

@@ -1,0 +1,179 @@
+// Calendario de Adviento — logica de puertas bloqueadas por fecha real
+
+const CAL_YEAR = new Date().getFullYear() === 2026 ? 2026 : new Date().getFullYear();
+// Si hoy ya es diciembre, usamos el diciembre de este año. Si no, mostramos el próximo.
+const now = new Date();
+const targetYear = (now.getMonth() === 11) ? now.getFullYear() : now.getFullYear();
+
+function isUnlocked(day) {
+  const today = new Date();
+  // Puerta abre si hoy es diciembre y el día ya llegó (o pasó), mismo año
+  if (today.getMonth() !== 11) {
+    // fuera de diciembre: nada desbloqueado (demo friendly: dejamos ver si ya pasó diciembre este año)
+    return today.getFullYear() > targetYear;
+  }
+  return today.getDate() >= day;
+}
+
+const OPENED_KEY = "adviento_opened";
+function getOpened() {
+  try { return JSON.parse(localStorage.getItem(OPENED_KEY)) || []; }
+  catch { return []; }
+}
+function markOpened(day) {
+  const opened = getOpened();
+  if (!opened.includes(day)) {
+    opened.push(day);
+    localStorage.setItem(OPENED_KEY, JSON.stringify(opened));
+  }
+}
+
+const calendarEl = document.getElementById("calendar");
+const modal = document.getElementById("modal");
+const modalContent = document.getElementById("modalContent");
+const modalClose = document.getElementById("modalClose");
+
+function buildCalendar() {
+  calendarEl.innerHTML = "";
+  const opened = getOpened();
+  DOORS.forEach(door => {
+    const unlocked = isUnlocked(door.day);
+    const wasOpened = opened.includes(door.day);
+    const cell = document.createElement("button");
+    cell.className = "door" + (unlocked ? " unlocked" : " locked") + (wasOpened ? " opened" : "");
+    cell.setAttribute("aria-label", `Puerta ${door.day}` + (unlocked ? "" : " (bloqueada)"));
+    cell.innerHTML = `
+      <span class="door-number">${door.day}</span>
+      <span class="door-icon">${unlocked ? "🎁" : "🔒"}</span>
+    `;
+    cell.addEventListener("click", () => handleDoorClick(door, unlocked, cell));
+    calendarEl.appendChild(cell);
+  });
+}
+
+function handleDoorClick(door, unlocked, cell) {
+  if (!unlocked) {
+    cell.classList.add("shake");
+    setTimeout(() => cell.classList.remove("shake"), 450);
+    return;
+  }
+  markOpened(door.day);
+  cell.classList.add("opened");
+  openModal(door);
+}
+
+function renderContent(door) {
+  switch (door.type) {
+    case "quote":
+      return `<p class="big-emoji">💬</p><p class="content-text">${door.data}</p>`;
+    case "emoji":
+      return `<p class="emoji-row">${door.data}</p>`;
+    case "trivia":
+      return `
+        <p class="big-emoji">❓</p>
+        <p class="content-text">${door.data.q}</p>
+        <details class="answer-box">
+          <summary>Ver respuesta</summary>
+          <p>${door.data.a}</p>
+        </details>`;
+    case "riddle":
+      return `
+        <p class="big-emoji">🧩</p>
+        <p class="content-text">${door.data.q}</p>
+        <details class="answer-box">
+          <summary>Revelar</summary>
+          <p>${door.data.a}</p>
+        </details>`;
+    case "confetti":
+      return `<p class="big-emoji confetti-burst">🎉</p><p class="content-text">${door.data}</p>`;
+    default:
+      return `<p class="content-text">${door.data}</p>`;
+  }
+}
+
+function openModal(door) {
+  modalContent.innerHTML = `
+    <h2>Día ${door.day}</h2>
+    <div class="modal-inner">${renderContent(door)}</div>
+  `;
+  modal.classList.remove("hidden");
+  if (door.type === "confetti") launchConfetti();
+}
+
+function closeModal() {
+  modal.classList.add("hidden");
+}
+
+modalClose.addEventListener("click", closeModal);
+modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+function launchConfetti() {
+  const colors = ["#e63946", "#2a9d8f", "#f4a261", "#e9c46a", "#ffffff"];
+  for (let i = 0; i < 40; i++) {
+    const piece = document.createElement("div");
+    piece.className = "confetti-piece";
+    piece.style.left = Math.random() * 100 + "vw";
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDuration = (2 + Math.random() * 2) + "s";
+    piece.style.animationDelay = (Math.random() * 0.5) + "s";
+    document.body.appendChild(piece);
+    setTimeout(() => piece.remove(), 4500);
+  }
+}
+
+function createSnow() {
+  const snowContainer = document.querySelector(".snow");
+  for (let i = 0; i < 40; i++) {
+    const flake = document.createElement("div");
+    flake.className = "flake";
+    flake.textContent = "❄";
+    flake.style.left = Math.random() * 100 + "vw";
+    flake.style.animationDuration = (5 + Math.random() * 10) + "s";
+    flake.style.animationDelay = (Math.random() * 10) + "s";
+    flake.style.fontSize = (10 + Math.random() * 14) + "px";
+    flake.style.opacity = (0.4 + Math.random() * 0.6).toFixed(2);
+    snowContainer.appendChild(flake);
+  }
+}
+
+// Puerta de entrada (gate)
+const GATE_CODE = "reyes"; // palabra clave, comparación case-insensitive
+const GATE_NAME_KEY = "adviento_nombre";
+
+const gate = document.getElementById("gate");
+const gateForm = document.getElementById("gateForm");
+const gateName = document.getElementById("gateName");
+const gateCode = document.getElementById("gateCode");
+const gateError = document.getElementById("gateError");
+const appContent = document.getElementById("appContent");
+const subtitleEl = document.getElementById("subtitle");
+
+function enterApp(name) {
+  localStorage.setItem(GATE_NAME_KEY, name);
+  gate.classList.add("hidden");
+  appContent.classList.remove("hidden");
+  subtitleEl.textContent = `¡Entraste, ${name}! Abrí una puerta por día. Diciembre trae sorpresa nueva cada vez.`;
+}
+
+gateForm.addEventListener("submit", e => {
+  e.preventDefault();
+  const name = gateName.value.trim();
+  const code = gateCode.value.trim().toLowerCase();
+  if (code === GATE_CODE) {
+    gateError.classList.add("hidden");
+    enterApp(name || "vos");
+  } else {
+    gateError.classList.remove("hidden");
+    gateCode.value = "";
+    gateCode.focus();
+  }
+});
+
+const savedName = localStorage.getItem(GATE_NAME_KEY);
+if (savedName) {
+  enterApp(savedName);
+}
+
+buildCalendar();
+createSnow();
