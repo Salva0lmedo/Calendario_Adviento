@@ -113,6 +113,13 @@ function renderContent(door) {
         </details>`;
     case "confetti":
       return `<p class="big-emoji confetti-burst">🎉</p><p class="content-text">${door.data}</p>`;
+    case "guess":
+      return `
+        <p class="big-emoji">🥖</p>
+        <p class="content-text">${door.data.q}</p>
+        <input type="text" class="guess-input" placeholder="Escribí tu respuesta" autocomplete="off">
+        <button type="button" class="guess-check-btn">Comprobar</button>
+        <p class="guess-result hidden"></p>`;
     case "wish":
       return `
         <p class="big-emoji">👑</p>
@@ -132,6 +139,24 @@ function openModal(door) {
   `;
   modal.classList.remove("hidden");
   if (door.type === "confetti") launchConfetti();
+  if (door.type === "guess") {
+    const input = modalContent.querySelector(".guess-input");
+    const checkBtn = modalContent.querySelector(".guess-check-btn");
+    const result = modalContent.querySelector(".guess-result");
+    const check = () => {
+      const guess = input.value.trim().toLowerCase();
+      result.classList.remove("hidden");
+      if (guess === door.data.a.toLowerCase()) {
+        result.textContent = "¡Correcto! La respuesta es TU CHICHIS 😏";
+        result.classList.add("guess-correct");
+      } else {
+        result.textContent = "No es eso... probá de nuevo 🤔";
+        result.classList.remove("guess-correct");
+      }
+    };
+    checkBtn.addEventListener("click", check);
+    input.addEventListener("keydown", e => { if (e.key === "Enter") check(); });
+  }
   if (door.type === "wish") {
     const sendBtn = modalContent.querySelector(".wish-send-btn");
     const textarea = modalContent.querySelector(".wish-input");

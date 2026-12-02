@@ -1,7 +1,7 @@
 // 24 puertas, cada una con tipo de contenido distinto
 const DOORS = [
   { day: 1, type: "quote", data: "¡Bienvenida al calendario! Cada día se desbloquea una puerta nueva, así que armate de paciencia... Feliz Navidad, cuchi cuuuu 🥰" },
-  { day: 2, type: "trivia", data: { q: "¿De qué país es originario el árbol de Navidad decorado?", a: "Alemania 🇩🇪" } },
+  { day: 2, type: "guess", data: { q: "¿Cómo se le dice a los churros en Francia?", a: "chichis" } },
   { day: 3, type: "photo", data: { src: "img/dia-03.jpg", caption: "Cualquier calle es linda si la caminamos juntos. 🤍" } },
   { day: 4, type: "riddle", data: { q: "Vuelo sin alas, lloro sin ojos. ¿Qué soy?", a: "La nieve ☃️" } },
   { day: 5, type: "confetti", data: "¡Sorpresa! Confeti navideño 🎉" },
