@@ -88,6 +88,13 @@ function renderContent(door) {
       return `
         <img class="content-photo" src="${door.data.src}" alt="${door.data.caption || 'Foto día ' + door.day}">
         ${door.data.caption ? `<p class="content-text">${door.data.caption}</p>` : ""}`;
+    case "song":
+      return `
+        <p class="big-emoji">🎵</p>
+        <p class="content-text">${door.data.title}</p>
+        <div class="song-embed">
+          <iframe src="https://www.youtube.com/embed/${door.data.videoId}" title="${door.data.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>`;
     case "trivia":
       return `
         <p class="big-emoji">❓</p>
